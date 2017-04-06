@@ -33,7 +33,7 @@ SoftReference ref=new SoftReference(aMyObject, queue);
 弱引用的作用在于解决强引用所带来的对象之间在存活时间上的耦合关系。弱引用最常见的用处是在集合类中，尤其在哈希表中;弱引用可以和一个引用队列（ReferenceQueue)
 ## 虚引用（PhantomReference）
 在创建虚引用PhantomReference的时候必须要指定一个引用队列。当一个对象的finalize方法已经被调用了之后，这个对象的幽灵引用会被加入到队列中。通过检查该队列里面的内容就知道一个对象是不是已经准备要被回收了。主要用来实现比较精细的内存使用控制,程序可以在确定一个对象要被回收之后，再申请内存创建新的对象。通过这种方式可以使得程序所消耗的内存维持在一个相对较低的数量。 
-**public class PhantomBuffer {
+`public class PhantomBuffer {
 	private byte[] data = new byte[0];
 	private ReferenceQueue<byte[]> queue = new ReferenceQueue<byte[]>();
 	private PhantomReference<byte[]> ref = new PhantomReference<byte[]>(data, queue);
@@ -57,4 +57,4 @@ SoftReference ref=new SoftReference(aMyObject, queue);
 		}
 		return data;
 	}
-}**
+}`
