@@ -60,3 +60,8 @@ dip和dp是一个意思，都是Density Independent Pixels的缩写，即密度�
 		return data;
 	}
 }
+
+
+
+## WeakHashMap&& ReferenceQueue
+[详解网址](http://hongjiang.info/java-referencequeue/)
