@@ -20,4 +20,4 @@ dip和dp是一个意思，都是Density Independent Pixels的缩写，即密度�
 
 而sp，即scale-independent pixels，与dp类似，但是可以根据文字大小首选项进行放缩，是设置字体大小的御用单位。
 
-	 	 	 
+# java引用类型 	 	 
