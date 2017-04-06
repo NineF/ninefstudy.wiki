@@ -21,3 +21,39 @@ dip和dp是一个意思，都是Density Independent Pixels的缩写，即密度�
 而sp，即scale-independent pixels，与dp类似，但是可以根据文字大小首选项进行放缩，是设置字体大小的御用单位。
 
 # java引用类型 	 	 
+## 强引用（StrongReference）
+强引用不会被垃圾回收器回收
+## 软引用（SoftReference）
+软引用可以和一个引用队列（ReferenceQueue）联合使用，如：
+ReferenceQueue queue = new ReferenceQueue();
+SoftReference ref=new SoftReference(aMyObject, queue); 
+
+如果软引用所引用的对象被垃圾回收器回收，Java虚拟机就会把这个软引用加入到与之关联的引用队列中。由于软引用也是一个对象，也具有java对象的一些特性，因此可以在ReferenceQueue中将软引用对象给清除，ReferenceQueue为队列，可以调用poll方法返回队列前面的那个Reference对象。非常适合于创建缓存
+## 弱引用（WeakReference）
+弱引用的作用在于解决强引用所带来的对象之间在存活时间上的耦合关系。弱引用最常见的用处是在集合类中，尤其在哈希表中;弱引用可以和一个引用队列（ReferenceQueue)
+## 虚引用（PhantomReference）
+在创建虚引用PhantomReference的时候必须要指定一个引用队列。当一个对象的finalize方法已经被调用了之后，这个对象的幽灵引用会被加入到队列中。通过检查该队列里面的内容就知道一个对象是不是已经准备要被回收了。主要用来实现比较精细的内存使用控制,程序可以在确定一个对象要被回收之后，再申请内存创建新的对象。通过这种方式可以使得程序所消耗的内存维持在一个相对较低的数量。 
+public class PhantomBuffer {
+ private byte[] data = new byte[0];
+ private ReferenceQueue<byte[]> queue = new ReferenceQueue<byte[]>();
+ private PhantomReference<byte[]> ref = new PhantomReference<byte[]>(data, queue);
+ public byte[] get(int size) {
+  if (size <= 0) {
+   throw new IllegalArgumentException("Wrong buffer size");
+  }
+  if (data.length < size) {
+   data = null;
+   System.gc(); //强制运行垃圾回收器
+    try {
+    queue.remove(); //该方法会阻塞直到队列非空
+    ref.clear(); //幽灵引用不会自动清空，要手动运行
+    ref = null;
+    data = new byte[size];
+    ref = new PhantomReference<byte[]>(data, queue);
+   } catch (InterruptedException e) {
+    e.printStackTrace();
+   }
+  }
+  return data;
+ }
+}
