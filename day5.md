@@ -29,4 +29,8 @@ MVP所对应的意义：M-Model-模型、V-View-视图、P-Presenter-表示器
 
 最后P层拥有M，和V层的引用，M层拥有P层的listener引用，V层拥有P层的对象引用。
 
+MVP结构图如下：
+
 ![MVP结构图](https://static.rocko.xyz/img/Android%E4%B8%AD%E7%9A%84MVP_1.png)
+
+注意：如果M层逻辑简单，可以将起放在P层实现。这样，就可以不用声明listener接口，M层不实现逻辑操作，就单纯的当模型类使用，可以减少代码量。与MVC模式类似，但是仍然是将activity当做View层，将presenter作为控制层。
