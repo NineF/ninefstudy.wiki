@@ -8,7 +8,7 @@
 
 对加载的控件设置Tag,每次加载的时候比较Tag是否正确
 
-Android6.0权限申请
+# Android6.0权限申请
 
 ContextCompat.checkSelfPermission
 
